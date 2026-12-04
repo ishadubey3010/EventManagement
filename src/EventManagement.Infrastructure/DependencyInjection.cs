@@ -1,3 +1,4 @@
+using EventManagement.Application.Interfaces;
 using EventManagement.Infrastructure.Data;
 using EventManagement.Infrastructure.Identity;
 using Microsoft.AspNetCore.Identity;
@@ -22,6 +23,9 @@ public static class DependencyInjection
             })
             .AddRoles<IdentityRole>()
             .AddEntityFrameworkStores<AppDbContext>();
+
+        services.Configure<JwtSettings>(config.GetSection("Jwt"));
+        services.AddScoped<IAuthService, AuthService>();
 
         return services;
     }
