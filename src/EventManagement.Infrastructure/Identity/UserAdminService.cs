@@ -1,7 +1,8 @@
-﻿using EventManagement.Application.Admin;
+using EventManagement.Application.Admin;
 using EventManagement.Application.Common;
 using EventManagement.Domain.Constants;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 
 namespace EventManagement.Infrastructure.Identity;
 
@@ -29,5 +30,17 @@ public class UserAdminService(UserManager<ApplicationUser> users) : IUserAdminSe
         return added.Succeeded
             ? Result<string>.Ok($"{user.Email} is now {request.Role}.")
             : Result<string>.Fail(ErrorKind.Validation, "Could not assign role.");
+    }
+
+    public async Task<IReadOnlyList<UserDto>> ListUsersAsync()
+    {
+        var all = await users.Users.AsNoTracking().OrderBy(u => u.Email).ToListAsync();
+        var result = new List<UserDto>();
+        foreach (var u in all)
+        {
+            var roles = (await users.GetRolesAsync(u)).ToList();
+            result.Add(new UserDto(u.Id, u.Email ?? string.Empty, u.FullName, roles));
+        }
+        return result;
     }
 }

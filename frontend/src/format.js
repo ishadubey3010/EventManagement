@@ -5,3 +5,9 @@ export function toDate(s) {
 export function fmt(s) {
   return toDate(s).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
 }
+// Value for <input type="datetime-local"> in the user's local time.
+export function toLocalInput(s) {
+  const d = toDate(s);
+  const p = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+}
