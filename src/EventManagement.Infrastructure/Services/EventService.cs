@@ -84,6 +84,7 @@ public class EventService(AppDbContext db) : IEventService
         ev.Capacity = r.Capacity;
         ev.CategoryId = r.CategoryId;
         await db.SaveChangesAsync();
+        await WaitlistPromoter.PromoteAsync(db, id);
         return Result<EventDto>.Ok(await LoadAsync(id));
     }
 
@@ -175,3 +176,4 @@ public class EventService(AppDbContext db) : IEventService
         return new PagedResult<EventDto>(items, total, page, size);
     }
 }
+
