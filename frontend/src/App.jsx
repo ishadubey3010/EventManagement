@@ -6,9 +6,13 @@ import EventDetail from "./pages/EventDetail.jsx";
 import Login from "./pages/Login.jsx";
 import Register from "./pages/Register.jsx";
 import MyBookings from "./pages/MyBookings.jsx";
+import Manage from "./pages/Manage.jsx";
+import EventForm from "./pages/EventForm.jsx";
+import Attendees from "./pages/Attendees.jsx";
+import Admin from "./pages/Admin.jsx";
 
 export default function App() {
-  const { user, isLoggedIn, logout } = useAuth();
+  const { user, isLoggedIn, hasRole, logout } = useAuth();
   return (
     <>
       <header className="nav">
@@ -16,6 +20,8 @@ export default function App() {
         <nav>
           <NavLink to="/events">Events</NavLink>
           {isLoggedIn && <NavLink to="/my-bookings">My bookings</NavLink>}
+          {hasRole("Admin", "Organiser") && <NavLink to="/manage">Manage events</NavLink>}
+          {hasRole("Admin") && <NavLink to="/admin">Admin</NavLink>}
         </nav>
         <div className="nav-right">
           {isLoggedIn ? (
@@ -41,6 +47,11 @@ export default function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/my-bookings" element={<MyBookings />} />
+          <Route path="/manage" element={<Manage />} />
+          <Route path="/manage/new" element={<EventForm />} />
+          <Route path="/manage/:id/edit" element={<EventForm />} />
+          <Route path="/manage/:id/attendees" element={<Attendees />} />
+          <Route path="/admin" element={<Admin />} />
           <Route path="*" element={<p>Page not found.</p>} />
         </Routes>
       </main>

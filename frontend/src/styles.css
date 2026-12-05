@@ -48,3 +48,15 @@ input, select, textarea { padding: 9px 12px; border: 1px solid var(--line); bord
 .pager { display: flex; gap: 12px; align-items: center; justify-content: center; margin-top: 20px; }
 table { width: 100%; border-collapse: collapse; }
 th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 16px 0 28px; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+.stat b { display: block; font-size: 26px; }
+.stat span { color: var(--muted); font-size: 13px; }
+.bar { background: #eee; border-radius: 999px; height: 8px; overflow: hidden; min-width: 80px; }
+.bar > div { background: var(--accent); height: 100%; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn.small { padding: 5px 10px; font-size: 13px; }
+form.wide { max-width: 560px; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.table-wrap { overflow-x: auto; }

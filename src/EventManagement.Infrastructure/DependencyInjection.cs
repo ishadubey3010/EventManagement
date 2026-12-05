@@ -1,7 +1,8 @@
-﻿using EventManagement.Application.Admin;
+using EventManagement.Application.Admin;
 using EventManagement.Application.Bookings;
 using EventManagement.Application.Events;
 using EventManagement.Application.Interfaces;
+using EventManagement.Application.Reports;
 using EventManagement.Infrastructure.Data;
 using EventManagement.Infrastructure.Identity;
 using EventManagement.Infrastructure.Services;
@@ -33,6 +34,7 @@ public static class DependencyInjection
         services.AddScoped<IEventService, EventService>();
         services.AddScoped<IUserAdminService, UserAdminService>();
         services.AddScoped<IBookingService, BookingService>();
+        services.AddScoped<IReportService, ReportService>();
 
         return services;
     }
