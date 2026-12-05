@@ -1,6 +1,9 @@
+﻿using EventManagement.Application.Admin;
+using EventManagement.Application.Events;
 using EventManagement.Application.Interfaces;
 using EventManagement.Infrastructure.Data;
 using EventManagement.Infrastructure.Identity;
+using EventManagement.Infrastructure.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -26,6 +29,8 @@ public static class DependencyInjection
 
         services.Configure<JwtSettings>(config.GetSection("Jwt"));
         services.AddScoped<IAuthService, AuthService>();
+        services.AddScoped<IEventService, EventService>();
+        services.AddScoped<IUserAdminService, UserAdminService>();
 
         return services;
     }
