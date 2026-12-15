@@ -133,3 +133,33 @@ dotnet test
 Azure SQL Database + App Service (Linux, .NET 10). Secrets (connection string, JWT key, admin seed account) are App Service application settings and are never stored in the repository. GitHub authenticates to Azure using a publish-profile repository secret.
 
 ## Project structure
+
+## Screenshots
+
+### Home.png
+![Home.png](docs/screenshots/01-Home.png.png)
+
+### Events.png
+![Events.png](docs/screenshots/02-Events.png.png)
+
+### booking Waitlist.png
+![booking Waitlist.png](docs/screenshots/03-booking-Waitlist.png.png)
+
+### my bookings.png
+![my bookings.png](docs/screenshots/04-my-bookings.png.png)
+
+### manage events.png
+![manage events.png](docs/screenshots/05-manage-events.png.png)
+
+### admin dashboard.png
+![admin dashboard.png](docs/screenshots/06-admin-dashboard.png.png)
+
+### github actions.png
+![github actions.png](docs/screenshots/07-github-actions.png.png)
+
+### azure resources.png
+![azure resources.png](docs/screenshots/08-azure-resources.png.png)
+
+### azure appservice.png
+![azure appservice.png](docs/screenshots/09-azure-appservice.png.png)
+
